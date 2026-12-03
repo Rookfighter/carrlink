@@ -3,14 +3,18 @@ use std::{
     time::Duration,
 };
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, Default)]
 pub struct LapTime {
-    milliseconds: u32,
+    msec: u32,
 }
 
 impl LapTime {
-    pub fn from_millis(milliseconds: u32) -> Self {
-        Self { milliseconds }
+    pub fn from_milliseconds(msec: u32) -> Self {
+        Self { msec }
+    }
+
+    pub fn milliseconds(&self) -> u32 {
+        self.msec
     }
 }
 
@@ -20,7 +24,7 @@ impl Add<Duration> for LapTime {
     fn add(self, rhs: Duration) -> Self::Output {
         let rhs_millis = rhs.as_millis() as u32;
         Self {
-            milliseconds: self.milliseconds + rhs_millis,
+            msec: self.msec + rhs_millis,
         }
     }
 }
@@ -31,7 +35,7 @@ impl Sub<Duration> for LapTime {
     fn sub(self, rhs: Duration) -> Self::Output {
         let rhs_millis = rhs.as_millis() as u32;
         Self {
-            milliseconds: self.milliseconds - rhs_millis,
+            msec: self.msec - rhs_millis,
         }
     }
 }
@@ -40,7 +44,7 @@ impl Sub<LapTime> for LapTime {
     type Output = Duration;
 
     fn sub(self, rhs: LapTime) -> Self::Output {
-        let delta = self.milliseconds - rhs.milliseconds;
+        let delta = self.msec - rhs.msec;
         Duration::from_millis(delta as u64)
     }
 }

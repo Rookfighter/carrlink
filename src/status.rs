@@ -21,7 +21,7 @@ impl LapStatus {
         LapStatus {
             controller: 0,
             sector: 0,
-            time: LapTime::from_millis(0),
+            time: LapTime::default(),
         }
     }
 }

@@ -132,7 +132,7 @@ fn decode_lap_status(data: &[u8]) -> Option<LapStatus> {
 
     result.controller = ((data[CONTROLLER_OFFSET] & 0x0F) - 1) as usize;
     result.time =
-        LapTime::from_millis(decode_uint32(&data[TIME_OFFSET..TIME_OFFSET + UINT32_SIZE]));
+        LapTime::from_milliseconds(decode_uint32(&data[TIME_OFFSET..TIME_OFFSET + UINT32_SIZE]));
     result.sector = (data[SECTOR_OFFSET] & 0x0F) as usize;
 
     Some(result)
